@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NSS | School Unit</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f7f7fb;
+    color:#25233a;
+    line-height:1.6;
+}
+
+/* NAVBAR */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(12px);
+    box-shadow:0 3px 20px rgba(0,0,0,.08);
+}
+
+.navbar{
+    max-width:1200px;
+    margin:auto;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.brand img{
+    width:48px;
+    height:48px;
+    object-fit:contain;
+}
+
+.brand span{
+    color:#3b2678;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    margin-left:22px;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#e43d30;
+}
+
+/* HERO */
+
+.hero{
+    min-height:650px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 20px;
+
+    background:
+    radial-gradient(circle at 15% 20%,rgba(228,61,48,.16),transparent 30%),
+    radial-gradient(circle at 85% 80%,rgba(59,38,120,.18),transparent 30%),
+    linear-gradient(135deg,#fff,#f1effb);
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero-logo{
+    width:130px;
+    height:130px;
+    object-fit:contain;
+    margin-bottom:20px;
+    filter:drop-shadow(0 10px 20px rgba(0,0,0,.15));
+}
+
+.hero h1{
+    font-size:60px;
+    letter-spacing:3px;
+    color:#3b2678;
+    margin-bottom:8px;
+}
+
+.hero h2{
+    color:#e43d30;
+    font-size:22px;
+    margin-bottom:18px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    font-size:18px;
+    color:#555;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:28px;
+    padding:14px 28px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    color:white;
+    background:linear-gradient(135deg,#e43d30,#b91f35);
+    box-shadow:0 8px 20px rgba(228,61,48,.25);
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* SECTIONS */
+
+section{
+    max-width:1150px;
+    margin:auto;
+    padding:80px 25px;
+}
+
+.title{
+    text-align:center;
+    font-size:35px;
+    color:#3b2678;
+    margin-bottom:45px;
+}
+
+.title span{
+    color:#e43d30;
+}
+
+/* INTRO */
+
+.intro{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:center;
+}
+
+.intro-text{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.07);
+}
+
+.intro-text h3{
+    color:#e43d30;
+    margin-bottom:15px;
+    font-size:25px;
+}
+
+.intro-visual{
+    min-height:300px;
+    border-radius:25px;
+
+    background:
+    radial-gradient(circle,#e43d30 2px,transparent 3px),
+    linear-gradient(135deg,#3b2678,#24164f);
+
+    background-size:25px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.intro-visual img{
+    width:190px;
+    height:190px;
+    object-fit:contain;
+}
+
+/* PROGRAMS */
+
+.programs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+}
+
+.program{
+    background:white;
+    padding:28px;
+    border-radius:22px;
+    border-top:5px solid #e43d30;
+    box-shadow:0 8px 25px rgba(0,0,0,.07);
+    transition:.3s;
+}
+
+.program:hover{
+    transform:translateY(-8px);
+}
+
+.program-date{
+    display:inline-block;
+    background:#f3edf0;
+    color:#e43d30;
+    padding:6px 12px;
+    border-radius:15px;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.program h3{
+    color:#3b2678;
+    margin-bottom:8px;
+}
+
+.program p{
+    color:#666;
+}
+
+/* ACTIVITIES */
+
+.activities{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;
+}
+
+.activity{
+    padding:30px 20px;
+    text-align:center;
+    background:white;
+    border-radius:22px;
+    box-shadow:0 8px 25px rgba(0,0,0,.07);
+    transition:.3s;
+}
+
+.activity:hover{
+    transform:translateY(-6px);
+}
+
+.icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.activity h3{
+    color:#3b2678;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:18px;
+}
+
+.gallery img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:.4s;
+    box-shadow:0 7px 20px rgba(0,0,0,.1);
+}
+
+.gallery img:hover{
+    transform:scale(1.04);
+}
+
+/* MOTTO */
+
+.motto{
+    margin-top:20px;
+    padding:65px 25px;
+    text-align:center;
+    border-radius:30px;
+    color:white;
+
+    background:
+    linear-gradient(135deg,
+    rgba(59,38,120,.95),
+    rgba(228,61,48,.92));
+}
+
+.motto h2{
+    font-size:35px;
+    margin-bottom:12px;
+}
+
+.motto p{
+    font-size:18px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#17152a;
+    color:white;
+    text-align:center;
+    padding:35px 20px;
+}
+
+.footer-logo{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+    margin-bottom:10px;
+}
+
+footer h3{
+    margin-bottom:5px;
+}
+
+footer p{
+    color:#bbb;
+    font-size:14px;
+}
+
+/* MOBILE */
+
+@media(max-width:750px){
+
+    .navbar{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    nav a{
+        margin:5px;
+        display:inline-block;
+    }
+
+    .hero{
+        min-height:570px;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .hero h2{
+        font-size:18px;
+    }
+
+    .intro{
+        grid-template-columns:1fr;
+    }
+
+    section{
+        padding:60px 18px;
+    }
+
+    .title{
+        font-size:29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+<div class="navbar">
+
+<div class="brand">
+
+<img src="nss-logo.png" alt="NSS Logo">
+
+<span>NSS SCHOOL UNIT</span>
+
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About NSS</a>
+<a href="#programs">Programs</a>
+<a href="#activities">Activities</a>
+<a href="#gallery">Gallery</a>
+</nav>
+
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<img class="hero-logo"
+src="nss-logo.png"
+alt="National Service Scheme Logo">
+
+<h1>NSS</h1>
+
+<h2>NATIONAL SERVICE SCHEME</h2>
+
+<p>
+Not Me But You — Serving society, inspiring youth,
+and creating positive change through meaningful action.
+</p>
+
+<a href="#programs" class="btn">
+Upcoming Programs →
+</a>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT NSS -->
+
+<section id="about">
+
+<h2 class="title">About <span>NSS</span></h2>
+
+<div class="intro">
+
+<div class="intro-text">
+
+<h3>National Service Scheme</h3>
+
+<p>
+The National Service Scheme (NSS) is a student
+community service programme that encourages young
+people to take part in social service and community
+development activities.
+</p>
+
+<br>
+
+<p>
+Our NSS unit focuses on service, leadership,
+teamwork, environmental awareness and helping
+the community through meaningful activities.
+</p>
+
+</div>
+
+<div class="intro-visual">
+
+<img src="nss-logo.png" alt="NSS Logo">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- UPCOMING PROGRAMS -->
+
+<section id="programs">
+
+<h2 class="title">Upcoming <span>Programs</span></h2>
+
+<div class="programs">
+
+<div class="program">
+
+<span class="program-date">UPCOMING</span>
+
+<h3>🌱 Environment Day</h3>
+
+<p>
+Awareness activities and environmental
+protection initiatives by the NSS volunteers.
+</p>
+
+</div>
+
+
+<div class="program">
+
+<span class="program-date">UPCOMING</span>
+
+<h3>🧹 Clean Campus</h3>
+
+<p>
+A special cleanliness and campus
+beautification activity by NSS volunteers.
+</p>
+
+</div>
+
+
+<div class="program">
+
+<span class="program-date">UPCOMING</span>
+
+<h3>🤝 Community Service</h3>
+
+<p>
+Volunteer activities focused on supporting
+and serving the local community.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- ACTIVITIES -->
+
+<section id="activities">
+
+<h2 class="title">Our <span>Activities</span></h2>
+
+<div class="activities">
+
+<div class="activity">
+
+<div class="icon">🌱</div>
+
+<h3>Environmental Activities</h3>
+
+<p>
+Tree planting, cleanliness drives and
+environmental awareness.
+</p>
+
+</div>
+
+
+<div class="activity">
+
+<div class="icon">🤝</div>
+
+<h3>Community Service</h3>
+
+<p>
+Serving the community through meaningful
+volunteer activities.
+</p>
+
+</div>
+
+
+<div class="activity">
+
+<div class="icon">🩸</div>
+
+<h3>Awareness Programs</h3>
+
+<p>
+Social awareness campaigns and
+educational activities.
+</p>
+
+</div>
+
+
+<div class="activity">
+
+<div class="icon">📚</div>
+
+<h3>Educational Support</h3>
+
+<p>
+Supporting learning and sharing knowledge
+with the community.
+</p>
+
+</div>
+
+
+<div class="activity">
+
+<div class="icon">🧹</div>
+
+<h3>Cleanliness Drive</h3>
+
+<p>
+Promoting a clean and healthy environment.
+</p>
+
+</div>
+
+
+<div class="activity">
+
+<div class="icon">❤️</div>
+
+<h3>Social Service</h3>
+
+<p>
+Small actions that create a positive
+impact in society.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<h2 class="title">Photo <span>Gallery</span></h2>
+
+<div class="gallery">
+
+<img src="photo1.jpg" alt="NSS Activity">
+
+<img src="photo2.jpg" alt="NSS Activity">
+
+<img src="photo3.jpg" alt="NSS Activity">
+
+<img src="photo4.jpg" alt="NSS Activity">
+
+<img src="photo5.jpg" alt="NSS Activity">
+
+<img src="photo6.jpg" alt="NSS Activity">
+
+</div>
+
+</section>
+
+
+<!-- MOTTO -->
+
+<section>
+
+<div class="motto">
+
+<h2>“Not Me But You”</h2>
+
+<p>
+Service • Leadership • Responsibility • Humanity
+</p>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<img class="footer-logo"
+src="nss-logo.png"
+alt="NSS Logo">
+
+<h3>NSS SCHOOL UNIT</h3>
+
+<p>National Service Scheme</p>
+
+<p>© 2026 NSS School Unit</p>
+
+</footer>
+
+
+</body>
+</html>
